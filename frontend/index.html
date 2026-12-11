@@ -3,170 +3,358 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f6f5f0">
-    <meta name="description" content="Understand legal documents with Gemma 4.">
-    <title>Jurify — Legal document intelligence</title>
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#f8fafc">
+    <meta name="description" content="Understand contracts, rental agreements, and legal notices in plain language with Gemma 4.">
+    <title>Jurify — Plain-Language Legal Clarity</title>
     <link rel="stylesheet" href="./style.css">
     <script src="./app.js" defer></script>
   </head>
   <body>
-    <div class="page-shell">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <div class="app-shell">
       <header class="topbar">
-        <a class="brand" href="#" aria-label="Jurify home">
-          <span class="brand-mark" aria-hidden="true">J</span>
-          <span>jurify<span class="brand-period">.</span></span>
-        </a>
-        <div class="topbar-note"><span class="live-dot"></span> LEGAL DOCUMENT INTELLIGENCE</div>
-        <a class="header-link" href="#about">About this demo <span aria-hidden="true">↗</span></a>
+        <div class="topbar-inner">
+          <a class="brand" href="#" aria-label="Jurify home">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M7 4.5h7.5L19 9v10.5a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 6 19.5V6A1.5 1.5 0 0 1 7.5 4.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="M14 4.5V9h4.5M9.5 13h5M9.5 16.5h3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <span class="brand-name">Jurify</span>
+            <span class="brand-tag">Gemma 4</span>
+          </a>
+
+          <div class="topbar-actions">
+            <fieldset class="language-field">
+              <legend class="visually-hidden">Output language</legend>
+              <div class="segmented-control" role="group" aria-label="Explanation language">
+                <label class="segment-option">
+                  <input type="radio" name="language" value="en" checked>
+                  <span>English</span>
+                </label>
+                <label class="segment-option">
+                  <input type="radio" name="language" value="hi">
+                  <span>हिन्दी</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme" title="Toggle theme">
+              <svg class="icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.5 12h2M19.5 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M20.2 14.5A8.5 8.5 0 0 1 9.5 3.8a8.5 8.5 0 1 0 10.7 10.7Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+              </svg>
+            </button>
+
+            <button id="settings-button" class="icon-btn" type="button" aria-label="Open connection settings" title="Settings">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        </div>
       </header>
 
-      <main>
-        <section class="intro" aria-labelledby="page-title">
-          <div class="eyebrow"><span class="eyebrow-line"></span> CLARITY, BEFORE YOU SIGN</div>
-          <h1 id="page-title">Make the fine print<br><span class="title-accent">feel less fine.</span></h1>
-          <p class="intro-copy">Understand what your legal documents actually say. Upload a scan or paste the text - get a plain-language breakdown, potential risks, and better questions to ask.</p>
-        </section>
-
-        <div class="workspace">
-          <section class="input-panel panel" aria-labelledby="input-title">
-            <div class="panel-heading">
+      <main id="main-content" tabindex="-1" class="main-container">
+        <div class="workspace-grid">
+          <!-- Left column: Document input -->
+          <section class="card input-card" aria-labelledby="input-heading">
+            <div class="card-header">
               <div>
-                <span class="step-label">01 / YOUR DOCUMENT</span>
-                <h2 id="input-title">Start with the document</h2>
+                <h1 id="input-heading" class="card-title">Document Input</h1>
+                <p class="card-subtitle">Paste text or upload a photo for instant plain-language review.</p>
               </div>
-              <span class="paper-icon" aria-hidden="true">✳</span>
+              <div class="input-quick-actions">
+                <button id="sample-button" class="ghost-btn" type="button">Load sample</button>
+                <button id="clear-input-button" class="ghost-btn" type="button" hidden>Clear</button>
+              </div>
             </div>
 
-            <label class="field-label" for="document-text">Paste document text</label>
-            <textarea id="document-text" maxlength="20000" placeholder="Paste a rental agreement, legal notice, or contract here..." aria-describedby="text-help char-count"></textarea>
-            <div class="textarea-meta">
-              <span id="text-help">Your document stays yours. No account needed.</span>
-              <span id="char-count">0 / 20,000</span>
+            <div class="mode-tabs" role="tablist" aria-label="Document input method">
+              <button id="tab-text" class="mode-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="panel-text">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M5 7h14M5 12h14M5 17h9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+                <span>Paste text</span>
+                <span id="text-attached-dot" class="attached-dot" hidden aria-hidden="true"></span>
+              </button>
+              <button id="tab-file" class="mode-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-file">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="3.5" y="4.5" width="17" height="15" rx="2.5" stroke="currentColor" stroke-width="1.8"/>
+                  <circle cx="9" cy="10" r="1.5" fill="currentColor"/>
+                  <path d="m4.5 17 4.8-4.6a1.5 1.5 0 0 1 2.1 0L15 16l2-2a1.5 1.5 0 0 1 2.1 0l1.4 1.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Upload photo</span>
+                <span id="file-attached-dot" class="attached-dot" hidden aria-hidden="true"></span>
+              </button>
             </div>
 
-            <div class="or-divider"><span>OR ADD A PHOTO / SCAN</span></div>
-            <label id="drop-zone" class="drop-zone" for="document-file" tabindex="0">
-              <input id="document-file" type="file" accept="image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp" hidden>
-              <span class="upload-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4 15.5v3A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5v-3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </span>
-              <span class="drop-copy"><strong>Drop your document here</strong><span>or <span class="browse-link">browse files</span></span></span>
-              <span class="drop-hint">PNG, JPG or WEBP · up to 5 MB</span>
-            </label>
-            <div id="file-preview" class="file-preview" hidden>
-              <img id="preview-image" alt="Selected document preview">
-              <div class="file-info"><strong id="file-name"></strong><span id="file-size"></span></div>
-              <button id="remove-file" class="icon-button" type="button" aria-label="Remove selected image">×</button>
+            <div id="panel-text" class="tab-panel" role="tabpanel" aria-labelledby="tab-text">
+              <label class="field-label" for="document-text">Contract, notice, or agreement text</label>
+              <textarea
+                id="document-text"
+                name="document_text"
+                maxlength="20000"
+                placeholder="Paste your rental agreement, employment offer, or legal notice here..."
+                aria-describedby="text-help char-count"
+              ></textarea>
+              <div class="field-meta">
+                <span id="text-help">Session-only processing · ⌘/Ctrl + Enter to analyze</span>
+                <span id="char-count" class="char-count">0 / 20,000</span>
+              </div>
             </div>
 
-            <div class="input-controls">
-              <fieldset class="language-field">
-                <legend class="field-label">Explain in</legend>
-                <div class="language-toggle">
-                  <label><input type="radio" name="language" value="en" checked><span>English</span></label>
-                  <label><input type="radio" name="language" value="hi"><span>हिन्दी</span></label>
+            <div id="panel-file" class="tab-panel" role="tabpanel" aria-labelledby="tab-file" hidden>
+              <label class="field-label" for="document-file">Document photo or scan</label>
+              <label id="drop-zone" class="drop-zone" for="document-file" tabindex="0">
+                <input id="document-file" name="document_file" type="file" accept="image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp" class="visually-hidden">
+                <span class="drop-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M12 15.5V4.5m0 0L8 8.5m4-4 4 4M4.5 15.5v2.5a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-2.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <span class="drop-text">
+                  <strong>Drop image here or <span class="link-accent">browse files</span></strong>
+                  <span class="drop-hint">Supports PNG, JPG, WEBP up to 5 MB</span>
+                </span>
+              </label>
+
+              <div id="file-preview" class="file-preview" hidden>
+                <img id="preview-image" alt="Selected document image preview">
+                <div class="file-meta">
+                  <strong id="file-name"></strong>
+                  <span id="file-size"></span>
                 </div>
-              </fieldset>
-              <button id="sample-button" class="sample-button" type="button"><span aria-hidden="true">✦</span> Try sample document</button>
+                <button id="remove-file" class="icon-btn icon-btn-sm" type="button" aria-label="Remove selected image">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                  </svg>
+                </button>
+              </div>
             </div>
 
             <p id="form-error" class="inline-error" role="alert" hidden></p>
-            <button id="analyze-button" class="primary-button" type="button">
-              <span>Analyze with Gemma 4</span><span class="button-arrow" aria-hidden="true">→</span>
-            </button>
-            <p class="secure-note"><span aria-hidden="true">⌑</span> Your document is analyzed for this session only.</p>
+
+            <div class="input-footer">
+              <button id="analyze-button" class="primary-btn" type="button">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                </svg>
+                <span>Analyze Document</span>
+              </button>
+            </div>
           </section>
 
-          <section class="results-column" aria-label="Document analysis">
-            <div id="empty-state" class="empty-state panel">
-              <div class="empty-art" aria-hidden="true">
-                <span class="art-sun"></span><span class="art-page"><i></i><i></i><i></i><b></b></span>
-                <span class="art-spark spark-one">✳</span><span class="art-spark spark-two">✦</span>
+          <!-- Right column: Insights & Follow-up -->
+          <section class="results-column" aria-label="Document analysis results">
+            <!-- Empty state -->
+            <div id="empty-state" class="card state-card empty-card">
+              <div class="empty-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
               </div>
-              <span class="step-label">YOUR CLARITY, AT A GLANCE</span>
-              <h2>One document.<br>Much more clarity.</h2>
-              <p>Your breakdown will appear here - key clauses, potential risks, and questions worth asking.</p>
-              <div class="empty-points"><span><i>01</i> Plain-English summary</span><span><i>02</i> Risky clauses, highlighted</span><span><i>03</i> Questions for your advisor</span></div>
-            </div>
+              <h2>Clarity before you sign</h2>
+              <p class="state-copy">
+                Jurify breaks dense legal text into a plain-English or Hindi summary, highlights risky clauses with exact quotes, and lets you ask follow-up questions.
+              </p>
 
-            <div id="loading-state" class="loading-state panel" hidden aria-live="polite">
-              <div class="loading-orbit"><span></span><i></i></div>
-              <span class="step-label">A LITTLE PATIENCE, A LOT MORE CLARITY</span>
-              <h2>Gemma 4 is reading<br>your document<span class="loading-dots">...</span></h2>
-              <p>Looking closely at the details that matter.</p>
-              <div class="timer"><span class="timer-dot"></span><span id="elapsed-time">0</span> seconds</div>
-              <div class="skeleton-lines" aria-hidden="true"><i></i><i></i><i></i></div>
-            </div>
-
-            <div id="error-state" class="error-state panel" role="alert" hidden>
-              <span class="error-symbol" aria-hidden="true">!</span>
-              <span class="step-label">THAT DIDN'T GO AS PLANNED</span>
-              <h2 id="error-title">We couldn't analyze this document.</h2>
-              <p id="error-message"></p>
-              <button id="retry-button" class="secondary-button" type="button">Try again <span aria-hidden="true">↻</span></button>
-            </div>
-
-            <div id="results-state" hidden>
-              <div class="result-header">
-                <div><span class="step-label">02 / YOUR BREAKDOWN</span><div class="doc-type-row"><h2 id="document-type"></h2><span class="analyzed-tag"><i></i> ANALYZED</span></div></div>
-                <span id="model-badge" class="model-badge"><span aria-hidden="true">✦</span> Powered by Gemma 4 <small>(open weights)</small></span>
+              <div class="feature-grid">
+                <div class="feature-item">
+                  <span class="feature-icon feature-indigo" aria-hidden="true">1</span>
+                  <div>
+                    <strong>Plain Summary</strong>
+                    <span>Clear takeaway without legalese</span>
+                  </div>
+                </div>
+                <div class="feature-item">
+                  <span class="feature-icon feature-amber" aria-hidden="true">!</span>
+                  <div>
+                    <strong>Risk Flags</strong>
+                    <span>Click any quote to locate it in text</span>
+                  </div>
+                </div>
+                <div class="feature-item">
+                  <span class="feature-icon feature-emerald" aria-hidden="true">?</span>
+                  <div>
+                    <strong>Grounded Q&amp;A</strong>
+                    <span>Ask questions cited to the document</span>
+                  </div>
+                </div>
               </div>
 
-              <article class="summary-card">
-                <div class="section-title"><span class="section-icon summary-icon" aria-hidden="true">↗</span><div><span class="step-label">THE SHORT VERSION</span><h3>In plain language</h3></div></div>
-                <p id="plain-summary"></p>
+              <div class="starter-actions">
+                <button id="try-sample-en" class="secondary-btn" type="button">Try English Rental Sample</button>
+                <button id="try-sample-hi" class="secondary-btn" type="button">हिन्दी उदाहरण देखें</button>
+                <button id="try-demo-instant" class="ghost-btn" type="button">Preview instant demo</button>
+              </div>
+            </div>
+
+            <!-- Loading state -->
+            <div id="loading-state" class="card state-card loading-card" hidden aria-live="polite">
+              <div class="spinner" role="progressbar" aria-label="Analyzing document"></div>
+              <h2>Reading your document…</h2>
+              <p class="state-copy">Extracting key clauses, flagging unusual terms, and preparing your summary.</p>
+              <div class="elapsed-pill">
+                <span class="pulse-dot" aria-hidden="true"></span>
+                <span>Elapsed: <strong id="elapsed-time">0</strong>s</span>
+              </div>
+              <div class="skeleton-stack" aria-hidden="true">
+                <div class="skeleton-line w-85"></div>
+                <div class="skeleton-line w-100"></div>
+                <div class="skeleton-line w-65"></div>
+              </div>
+            </div>
+
+            <!-- Error state -->
+            <div id="error-state" class="card state-card error-card" role="alert" hidden>
+              <div class="error-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M12 8v5m0 3.5h.01M10.3 3.9 2.8 17a2 2 0 0 0 1.7 3h15a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <h2 id="error-title">Couldn't analyze this document</h2>
+              <p id="error-message" class="state-copy"></p>
+              <div class="error-actions">
+                <button id="retry-button" class="primary-btn btn-inline" type="button">Try again</button>
+                <button id="demo-fallback-button" class="secondary-btn" type="button">Preview with sample demo</button>
+              </div>
+            </div>
+
+            <!-- Results state -->
+            <div id="results-state" class="results-stack" hidden>
+              <!-- Summary hero card -->
+              <article class="card summary-hero">
+                <div class="summary-top">
+                  <div class="summary-title-wrap">
+                    <span class="doc-pill" id="document-type">Document</span>
+                    <span id="model-badge" class="model-pill">Gemma 4 <small></small></span>
+                    <span id="demo-badge" class="demo-pill" hidden>Demo Preview</span>
+                  </div>
+                  <div class="summary-actions">
+                    <button id="copy-summary-button" class="ghost-btn" type="button" aria-label="Copy summary">Copy summary</button>
+                    <button id="new-analysis-button" class="ghost-btn" type="button">Reset</button>
+                  </div>
+                </div>
+
+                <h2 class="section-heading">Plain-Language Summary</h2>
+                <p id="plain-summary" class="summary-body"></p>
+
+                <div id="overview-metrics" class="overview-metrics" aria-label="Analysis highlights"></div>
               </article>
 
-              <section class="result-section">
-                <div class="section-title"><span class="section-icon clause-icon" aria-hidden="true">§</span><div><span class="step-label">WHAT'S INSIDE</span><h3>Key clauses <span id="clause-count" class="count-badge"></span></h3></div></div>
-                <div id="clauses-list" class="clauses-list"></div>
+              <!-- Quick section filter tabs -->
+              <nav class="section-nav" aria-label="Filter analysis sections">
+                <button type="button" class="nav-pill is-active" data-filter="all">All</button>
+                <button type="button" class="nav-pill" data-filter="risks">Risk Flags <span id="risk-count" class="pill-count">0</span></button>
+                <button type="button" class="nav-pill" data-filter="clauses">Key Clauses <span id="clause-count" class="pill-count">0</span></button>
+                <button type="button" class="nav-pill" data-filter="questions">Questions</button>
+                <button type="button" class="nav-pill" data-filter="ask">Ask AI</button>
+              </nav>
+
+              <!-- Risk flags -->
+              <section id="section-risks" class="card result-card" data-section="risks">
+                <div class="section-head">
+                  <div>
+                    <h3>Potential Risk Flags</h3>
+                    <p class="section-sub">Click any quoted passage to highlight it in your document.</p>
+                  </div>
+                </div>
+                <div id="risks-list" class="cards-stack"></div>
               </section>
 
-              <section class="result-section risks-section">
-                <div class="section-title"><span class="section-icon risk-icon" aria-hidden="true">!</span><div><span class="step-label">WORTH A CLOSER LOOK</span><h3>Potential risk flags <span id="risk-count" class="count-badge"></span></h3></div></div>
-                <p class="section-hint">Select a quoted passage to find it in your pasted document.</p>
-                <div id="risks-list" class="risks-list"></div>
+              <!-- Key clauses -->
+              <section id="section-clauses" class="card result-card" data-section="clauses">
+                <div class="section-head">
+                  <div>
+                    <h3>Key Clauses</h3>
+                    <p class="section-sub">Important obligations and terms extracted from the document.</p>
+                  </div>
+                </div>
+                <div id="clauses-list" class="cards-stack"></div>
               </section>
 
-              <section class="result-section questions-section">
-                <div class="section-title"><span class="section-icon question-icon" aria-hidden="true">?</span><div><span class="step-label">BEFORE YOU SIGN</span><h3>Questions to ask</h3></div></div>
+              <!-- Questions to ask -->
+              <section id="section-questions" class="card result-card" data-section="questions">
+                <div class="section-head">
+                  <div>
+                    <h3>Questions Worth Asking</h3>
+                    <p class="section-sub">Click Ask AI on any item to check what the document says.</p>
+                  </div>
+                </div>
                 <ul id="questions-list" class="questions-list"></ul>
               </section>
 
-              <section id="ask-section" class="ask-section">
-                <div class="ask-heading">
-                  <div class="section-title"><span class="section-icon ask-icon" aria-hidden="true">✳</span><div><span class="step-label">KEEP THE CONVERSATION GOING</span><h3>Ask about this document</h3></div></div>
+              <!-- Follow-up Q&A -->
+              <section id="ask-section" class="card result-card ask-card" data-section="ask">
+                <div class="section-head">
+                  <div>
+                    <h3>Ask About This Document</h3>
+                    <p class="section-sub">Answers are grounded strictly in the analyzed text.</p>
+                  </div>
                 </div>
+
                 <div class="suggested-questions" aria-label="Suggested questions">
-                  <button type="button" class="question-chip">What is the notice period?</button>
-                  <button type="button" class="question-chip">Can the landlord keep my deposit?</button>
-                  <button type="button" class="question-chip">What happens if I leave early?</button>
+                  <button type="button" class="chip-btn">What is the notice period?</button>
+                  <button type="button" class="chip-btn">Can the landlord keep my deposit?</button>
+                  <button type="button" class="chip-btn">What happens if I leave early?</button>
                 </div>
+
                 <div id="chat-messages" class="chat-messages" aria-live="polite"></div>
+
                 <form id="ask-form" class="ask-form">
                   <label class="visually-hidden" for="ask-input">Ask a question about this document</label>
-                  <input id="ask-input" type="text" maxlength="1000" placeholder="Ask a question about your document..." autocomplete="off" required>
-                  <button type="submit" aria-label="Send question"><span aria-hidden="true">↑</span></button>
+                  <input id="ask-input" type="text" maxlength="1000" placeholder="Ask anything about terms, fees, or rights..." autocomplete="off" required>
+                  <button type="submit" class="send-btn" aria-label="Send question">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M5 12h14m0 0-5-5m5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </button>
                 </form>
               </section>
-              <p id="disclaimer" class="disclaimer"></p>
+
+              <p id="disclaimer" class="disclaimer-box"></p>
             </div>
           </section>
         </div>
-
-        <section id="about" class="about-strip">
-          <span class="about-mark" aria-hidden="true">✳</span>
-          <p><strong>Why Gemma?</strong> Open-weight AI brings more choice and control to sensitive legal documents - your information deserves a more private path.</p>
-          <span class="about-label">BUILT FOR CLARITY</span>
-        </section>
       </main>
-
-      <footer class="footer">
-        <span>JURIFY <i>·</i> LEGAL DOCUMENT INTELLIGENCE</span>
-        <label class="api-base-label" for="api-base">API base <input id="api-base" type="url" aria-label="API base URL" spellcheck="false"></label>
-        <span class="footer-note">A clearer first step, not the final word.</span>
-      </footer>
     </div>
+
+    <dialog id="settings-dialog" class="settings-dialog" aria-labelledby="settings-title">
+      <div class="dialog-header">
+        <h2 id="settings-title">Connection &amp; Demo Settings</h2>
+        <button id="close-settings" class="icon-btn icon-btn-sm" type="button" aria-label="Close settings">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      <div class="dialog-body">
+        <div class="dialog-field">
+          <label class="field-label" for="api-base">API Base URL</label>
+          <input id="api-base" type="url" class="text-input" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="none">
+          <span class="field-hint">Defaults to the current origin (`http://localhost:8000` for local files).</span>
+        </div>
+        <label class="checkbox-row" for="mock-mode-toggle">
+          <input id="mock-mode-toggle" type="checkbox">
+          <span>
+            <strong>Offline Demo Mode</strong>
+            <small>Use built-in sample Gemma 4 responses without calling the API.</small>
+          </span>
+        </label>
+      </div>
+      <div class="dialog-footer">
+        <button id="save-settings" class="primary-btn btn-inline" type="button">Done</button>
+      </div>
+    </dialog>
+
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
   </body>
 </html>

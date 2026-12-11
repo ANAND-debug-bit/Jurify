@@ -3,7 +3,9 @@
 const API_PATH = "/api/v1/documents";
 const MAX_FILE_BYTES = 5 * 1024 * 1024;
 const MAX_TEXT_LENGTH = 20000;
-const DISCLAIMER = "This is general information, not legal advice. Laws and circumstances vary - consult a qualified legal professional before making decisions.";
+const DISCLAIMER =
+  "This is general information, not legal advice. Laws and circumstances vary — consult a qualified legal professional before making decisions.";
+
 const SAMPLE_EN = `RESIDENTIAL RENTAL AGREEMENT
 
 This Rental Agreement is made between Asha Mehta ("Landlord") and Rohan Shah ("Tenant") for the apartment at 14 Green Park, New Delhi.
@@ -19,6 +21,7 @@ This Rental Agreement is made between Asha Mehta ("Landlord") and Rohan Shah ("T
 5. ACCESS. The Landlord may enter the apartment at any time without prior notice.
 
 6. EARLY TERMINATION. The Tenant must give two months' written notice to end the tenancy early.`;
+
 const SAMPLE_HI = `आवासीय किराया समझौता
 
 यह किराया समझौता आशा मेहता ("मकान मालकिन") और रोहन शाह ("किरायेदार") के बीच 14 ग्रीन पार्क, नई दिल्ली स्थित फ्लैट के लिए किया गया है।
@@ -38,17 +41,49 @@ const SAMPLE_HI = `आवासीय किराया समझौता
 const MOCK_ANALYSIS_EN = {
   analysis_id: "demo-analysis-en-001",
   document_type: "Residential rental agreement",
-  plain_summary: "This 11-month rental agreement sets a monthly rent of INR 28,000 and a deposit of INR 84,000. It also gives the landlord broad discretion over deposit deductions, puts all repairs on the tenant, and permits entry without notice. Review those terms carefully and clarify them in writing before signing.",
+  plain_summary:
+    "This 11-month rental agreement sets a monthly rent of INR 28,000 and a deposit of INR 84,000. It also gives the landlord broad discretion over deposit deductions, puts all repairs on the tenant, and permits entry without notice. Review those terms carefully and clarify them in writing before signing.",
   key_clauses: [
-    { title: "Agreement term", quote: "The tenancy begins on 1 November 2026 and continues for eleven (11) months.", explanation: "This describes the fixed length of the tenancy and its start date." },
-    { title: "Monthly rent and late fee", quote: "The Tenant shall pay INR 28,000 per month on or before the fifth day of each month. Late payment will incur a fee of INR 1,000 per day.", explanation: "Rent is due by the fifth. The agreement also states a daily late-payment fee; ask how it is calculated." },
-    { title: "Security deposit", quote: "The Landlord may deduct any amount from the deposit for any reason, at the Landlord's sole discretion.", explanation: "The wording gives the landlord wide discretion to deduct from the deposit, without listing specific reasons." },
-    { title: "Repairs and access", quote: "The Tenant is responsible for all repairs and maintenance, including structural repairs, plumbing, and electrical systems, regardless of cause or cost.", explanation: "This places repair costs on the tenant even when the issue may not have been caused by them." }
+    {
+      title: "Agreement term",
+      quote: "The tenancy begins on 1 November 2026 and continues for eleven (11) months.",
+      explanation: "This describes the fixed length of the tenancy and its start date."
+    },
+    {
+      title: "Monthly rent and late fee",
+      quote: "The Tenant shall pay INR 28,000 per month on or before the fifth day of each month. Late payment will incur a fee of INR 1,000 per day.",
+      explanation: "Rent is due by the fifth. The agreement also states a daily late-payment fee; ask how it is calculated."
+    },
+    {
+      title: "Security deposit",
+      quote: "The Landlord may deduct any amount from the deposit for any reason, at the Landlord's sole discretion.",
+      explanation: "The wording gives the landlord wide discretion to deduct from the deposit, without listing specific reasons."
+    },
+    {
+      title: "Repairs and access",
+      quote: "The Tenant is responsible for all repairs and maintenance, including structural repairs, plumbing, and electrical systems, regardless of cause or cost.",
+      explanation: "This places repair costs on the tenant even when the issue may not have been caused by them."
+    }
   ],
   risk_flags: [
-    { clause_title: "Security deposit deductions", quote: "The Landlord may deduct any amount from the deposit for any reason, at the Landlord's sole discretion.", risk_level: "high", reason: "There is no list of permitted deductions or clear requirement to provide an itemized explanation." },
-    { clause_title: "All repairs assigned to tenant", quote: "The Tenant is responsible for all repairs and maintenance, including structural repairs, plumbing, and electrical systems, regardless of cause or cost.", risk_level: "high", reason: "This could make the tenant responsible for expensive repairs even if they did not cause the damage." },
-    { clause_title: "Landlord entry without notice", quote: "The Landlord may enter the apartment at any time without prior notice.", risk_level: "medium", reason: "The clause does not set a notice period, permitted reason, or emergency-only exception for entry." }
+    {
+      clause_title: "Security deposit deductions",
+      quote: "The Landlord may deduct any amount from the deposit for any reason, at the Landlord's sole discretion.",
+      risk_level: "high",
+      reason: "There is no list of permitted deductions or clear requirement to provide an itemized explanation."
+    },
+    {
+      clause_title: "All repairs assigned to tenant",
+      quote: "The Tenant is responsible for all repairs and maintenance, including structural repairs, plumbing, and electrical systems, regardless of cause or cost.",
+      risk_level: "high",
+      reason: "This could make the tenant responsible for expensive repairs even if they did not cause the damage."
+    },
+    {
+      clause_title: "Landlord entry without notice",
+      quote: "The Landlord may enter the apartment at any time without prior notice.",
+      risk_level: "medium",
+      reason: "The clause does not set a notice period, permitted reason, or emergency-only exception for entry."
+    }
   ],
   questions_to_ask: [
     "Can deposit deductions be limited to documented damage beyond normal wear and tear?",
@@ -64,17 +99,49 @@ const MOCK_ANALYSIS_EN = {
 const MOCK_ANALYSIS_HI = {
   analysis_id: "demo-analysis-hi-001",
   document_type: "आवासीय किराया समझौता",
-  plain_summary: "यह 11 महीने का किराया समझौता 28,000 रुपये मासिक किराया और 84,000 रुपये सुरक्षा जमा तय करता है। इसमें मकान मालकिन को जमा राशि काटने का व्यापक अधिकार दिया गया है, सभी मरम्मत किरायेदार पर रखी गई हैं, और बिना सूचना प्रवेश की अनुमति है। हस्ताक्षर करने से पहले इन शर्तों को ध्यान से पढ़ें और लिखित में स्पष्ट करें।",
+  plain_summary:
+    "यह 11 महीने का किराया समझौता 28,000 रुपये मासिक किराया और 84,000 रुपये सुरक्षा जमा तय करता है। इसमें मकान मालकिन को जमा राशि काटने का व्यापक अधिकार दिया गया है, सभी मरम्मत किरायेदार पर रखी गई हैं, और बिना सूचना प्रवेश की अनुमति है। हस्ताक्षर करने से पहले इन शर्तों को ध्यान से पढ़ें और लिखित में स्पष्ट करें।",
   key_clauses: [
-    { title: "समझौते की अवधि", quote: "किरायेदारी 1 नवंबर 2026 से शुरू होकर ग्यारह (11) महीने तक चलेगी।", explanation: "इसमें किरायेदारी की अवधि और शुरू होने की तारीख बताई गई है।" },
-    { title: "मासिक किराया और विलंब शुल्क", quote: "किरायेदार हर महीने की पांच तारीख तक 28,000 रुपये किराया देगा। देर से भुगतान पर प्रति दिन 1,000 रुपये का शुल्क लगेगा।", explanation: "किराया हर महीने की पांच तारीख तक देना है। देर से भुगतान के दैनिक शुल्क की गणना स्पष्ट करें।" },
-    { title: "सुरक्षा जमा", quote: "मकान मालकिन अपने विवेक से किसी भी कारण से जमा राशि काट सकती हैं।", explanation: "इस भाषा में जमा राशि काटने के कारणों की कोई सूची नहीं दी गई है।" },
-    { title: "मरम्मत और प्रवेश", quote: "किरायेदार सभी मरम्मत और रखरखाव के लिए जिम्मेदार होगा, जिसमें संरचनात्मक मरम्मत, पाइपलाइन और बिजली व्यवस्था शामिल है, कारण या लागत की परवाह किए बिना।", explanation: "इस शर्त के अनुसार किरायेदार को ऐसी मरम्मत का खर्च भी देना पड़ सकता है जो उसने नहीं कराई।" }
+    {
+      title: "समझौते की अवधि",
+      quote: "किरायेदारी 1 नवंबर 2026 से शुरू होकर ग्यारह (11) महीने तक चलेगी।",
+      explanation: "इसमें किरायेदारी की अवधि और शुरू होने की तारीख बताई गई है।"
+    },
+    {
+      title: "मासिक किराया और विलंब शुल्क",
+      quote: "किरायेदार हर महीने की पांच तारीख तक 28,000 रुपये किराया देगा। देर से भुगतान पर प्रति दिन 1,000 रुपये का शुल्क लगेगा।",
+      explanation: "किराया हर महीने की पांच तारीख तक देना है। देर से भुगतान के दैनिक शुल्क की गणना स्पष्ट करें।"
+    },
+    {
+      title: "सुरक्षा जमा",
+      quote: "मकान मालकिन अपने विवेक से किसी भी कारण से जमा राशि काट सकती हैं।",
+      explanation: "इस भाषा में जमा राशि काटने के कारणों की कोई सूची नहीं दी गई है।"
+    },
+    {
+      title: "मरम्मत और प्रवेश",
+      quote: "किरायेदार सभी मरम्मत और रखरखाव के लिए जिम्मेदार होगा, जिसमें संरचनात्मक मरम्मत, पाइपलाइन और बिजली व्यवस्था शामिल है, कारण या लागत की परवाह किए बिना।",
+      explanation: "इस शर्त के अनुसार किरायेदार को ऐसी मरम्मत का खर्च भी देना पड़ सकता है जो उसने नहीं कराई।"
+    }
   ],
   risk_flags: [
-    { clause_title: "सुरक्षा जमा में कटौती", quote: "मकान मालकिन अपने विवेक से किसी भी कारण से जमा राशि काट सकती हैं।", risk_level: "high", reason: "कटौती के मान्य कारणों की सूची या मदवार हिसाब देने की शर्त नहीं है।" },
-    { clause_title: "सभी मरम्मत किरायेदार पर", quote: "किरायेदार सभी मरम्मत और रखरखाव के लिए जिम्मेदार होगा, जिसमें संरचनात्मक मरम्मत, पाइपलाइन और बिजली व्यवस्था शामिल है, कारण या लागत की परवाह किए बिना।", risk_level: "high", reason: "इससे किरायेदार को महंगी मरम्मत का खर्च देना पड़ सकता है, भले ही नुकसान उसने न किया हो।" },
-    { clause_title: "बिना सूचना मकान में प्रवेश", quote: "मकान मालकिन बिना पूर्व सूचना के किसी भी समय फ्लैट में प्रवेश कर सकती हैं।", risk_level: "medium", reason: "इसमें सूचना की अवधि, प्रवेश का कारण या केवल आपातकाल में प्रवेश की सीमा नहीं बताई गई है।" }
+    {
+      clause_title: "सुरक्षा जमा में कटौती",
+      quote: "मकान मालकिन अपने विवेक से किसी भी कारण से जमा राशि काट सकती हैं।",
+      risk_level: "high",
+      reason: "कटौती के मान्य कारणों की सूची या मदवार हिसाब देने की शर्त नहीं है।"
+    },
+    {
+      clause_title: "सभी मरम्मत किरायेदार पर",
+      quote: "किरायेदार सभी मरम्मत और रखरखाव के लिए जिम्मेदार होगा, जिसमें संरचनात्मक मरम्मत, पाइपलाइन और बिजली व्यवस्था शामिल है, कारण या लागत की परवाह किए बिना।",
+      risk_level: "high",
+      reason: "इससे किरायेदार को महंगी मरम्मत का खर्च देना पड़ सकता है, भले ही नुकसान उसने न किया हो।"
+    },
+    {
+      clause_title: "बिना सूचना मकान में प्रवेश",
+      quote: "मकान मालकिन बिना पूर्व सूचना के किसी भी समय फ्लैट में प्रवेश कर सकती हैं।",
+      risk_level: "medium",
+      reason: "इसमें सूचना की अवधि, प्रवेश का कारण या केवल आपातकाल में प्रवेश की सीमा नहीं बताई गई है।"
+    }
   ],
   questions_to_ask: [
     "क्या जमा राशि में कटौती केवल दस्तावेज़ित नुकसान तक सीमित हो सकती है?",
@@ -84,7 +151,8 @@ const MOCK_ANALYSIS_HI = {
   ],
   language: "hi",
   model: "gemma-4-26b-a4b-it",
-  disclaimer: "यह सामान्य जानकारी है, कानूनी सलाह नहीं। कानून और परिस्थितियां अलग-अलग हो सकती हैं - निर्णय लेने से पहले किसी योग्य कानूनी पेशेवर से सलाह लें।"
+  disclaimer:
+    "यह सामान्य जानकारी है, कानूनी सलाह नहीं। कानून और परिस्थितियां अलग-अलग हो सकती हैं — निर्णय लेने से पहले किसी योग्य कानूनी पेशेवर से सलाह लें।"
 };
 
 const MOCK_ANSWERS = {
@@ -95,7 +163,10 @@ const MOCK_ANSWERS = {
   },
   "can the landlord keep my deposit?": {
     answer: "The document says the landlord may deduct any amount for any reason, at their sole discretion, and return any remaining balance within 90 days. The agreement does not specify an itemized list of permitted deductions.",
-    evidence_quotes: ["The Landlord may deduct any amount from the deposit for any reason, at the Landlord's sole discretion.", "The remaining balance, if any, will be returned within 90 days after the Tenant vacates."],
+    evidence_quotes: [
+      "The Landlord may deduct any amount from the deposit for any reason, at the Landlord's sole discretion.",
+      "The remaining balance, if any, will be returned within 90 days after the Tenant vacates."
+    ],
     confidence: "high"
   },
   "what happens if i leave early?": {
@@ -104,8 +175,14 @@ const MOCK_ANSWERS = {
     confidence: "medium"
   }
 };
+
 const MOCK_ANSWERS_HI = {
   "what is the notice period?": {
+    answer: "समझौते के अनुसार किरायेदारी जल्दी समाप्त करने के लिए आपको दो महीने पहले लिखित सूचना देनी होगी। यह उत्तर दस्तावेज़ की समय से पहले समाप्ति वाली शर्त पर आधारित है।",
+    evidence_quotes: ["किरायेदारी समय से पहले समाप्त करने के लिए किरायेदार को दो महीने का लिखित नोटिस देना होगा।"],
+    confidence: "high"
+  },
+  "नोटिस की अवधि क्या है?": {
     answer: "समझौते के अनुसार किरायेदारी जल्दी समाप्त करने के लिए आपको दो महीने पहले लिखित सूचना देनी होगी। यह उत्तर दस्तावेज़ की समय से पहले समाप्ति वाली शर्त पर आधारित है।",
     evidence_quotes: ["किरायेदारी समय से पहले समाप्त करने के लिए किरायेदार को दो महीने का लिखित नोटिस देना होगा।"],
     confidence: "high"
@@ -115,11 +192,46 @@ const MOCK_ANSWERS_HI = {
     evidence_quotes: ["मकान मालकिन अपने विवेक से किसी भी कारण से जमा राशि काट सकती हैं।"],
     confidence: "high"
   },
+  "क्या मकान मालिक मेरी जमा राशि रख सकता है?": {
+    answer: "दस्तावेज़ कहता है कि मकान मालकिन अपने विवेक से किसी भी कारण से जमा राशि काट सकती हैं और शेष राशि 90 दिनों के भीतर लौटाएंगी। समझौते में कटौती के मान्य कारणों की सूची नहीं है।",
+    evidence_quotes: ["मकान मालकिन अपने विवेक से किसी भी कारण से जमा राशि काट सकती हैं।"],
+    confidence: "high"
+  },
   "what happens if i leave early?": {
     answer: "समझौते के अनुसार किरायेदारी जल्दी समाप्त करने के लिए आपको दो महीने पहले लिखित सूचना देनी होगी। जल्दी जाने पर कोई अतिरिक्त शुल्क होगा या नहीं, यह स्पष्ट नहीं है।",
     evidence_quotes: ["किरायेदारी समय से पहले समाप्त करने के लिए किरायेदार को दो महीने का लिखित नोटिस देना होगा।"],
     confidence: "medium"
+  },
+  "जल्दी घर खाली करने पर क्या होगा?": {
+    answer: "समझौते के अनुसार किरायेदारी जल्दी समाप्त करने के लिए आपको दो महीने पहले लिखित सूचना देनी होगी। जल्दी जाने पर कोई अतिरिक्त शुल्क होगा या नहीं, यह स्पष्ट नहीं है।",
+    evidence_quotes: ["किरायेदारी समय से पहले समाप्त करने के लिए किरायेदार को दो महीने का लिखित नोटिस देना होगा।"],
+    confidence: "medium"
   }
+};
+
+const SUGGESTED_QUESTIONS = {
+  en: [
+    "What is the notice period?",
+    "Can the landlord keep my deposit?",
+    "What happens if I leave early?"
+  ],
+  hi: [
+    "नोटिस की अवधि क्या है?",
+    "क्या मकान मालिक मेरी जमा राशि रख सकता है?",
+    "जल्दी घर खाली करने पर क्या होगा?"
+  ]
+};
+
+const RISK_LABEL = {
+  high: "! High risk",
+  medium: "▲ Medium risk",
+  low: "✓ Low risk"
+};
+
+const CONFIDENCE_LABEL = {
+  high: "✓ High confidence",
+  medium: "▲ Medium confidence",
+  low: "! Low confidence"
 };
 
 const elements = {
@@ -132,6 +244,7 @@ const elements = {
   fileSize: document.querySelector("#file-size"),
   removeFile: document.querySelector("#remove-file"),
   sample: document.querySelector("#sample-button"),
+  clearInput: document.querySelector("#clear-input-button"),
   analyze: document.querySelector("#analyze-button"),
   formError: document.querySelector("#form-error"),
   empty: document.querySelector("#empty-state"),
@@ -140,23 +253,56 @@ const elements = {
   errorTitle: document.querySelector("#error-title"),
   errorMessage: document.querySelector("#error-message"),
   retry: document.querySelector("#retry-button"),
+  demoFallback: document.querySelector("#demo-fallback-button"),
   results: document.querySelector("#results-state"),
   charCount: document.querySelector("#char-count"),
-  apiBase: document.querySelector("#api-base"),
   timer: document.querySelector("#elapsed-time"),
   toast: document.querySelector("#toast"),
   askForm: document.querySelector("#ask-form"),
   askInput: document.querySelector("#ask-input"),
-  chat: document.querySelector("#chat-messages")
+  chat: document.querySelector("#chat-messages"),
+  tabText: document.querySelector("#tab-text"),
+  tabFile: document.querySelector("#tab-file"),
+  panelText: document.querySelector("#panel-text"),
+  panelFile: document.querySelector("#panel-file"),
+  textDot: document.querySelector("#text-attached-dot"),
+  fileDot: document.querySelector("#file-attached-dot"),
+  demoBadge: document.querySelector("#demo-badge"),
+  copySummary: document.querySelector("#copy-summary-button"),
+  newAnalysis: document.querySelector("#new-analysis-button"),
+  trySampleEn: document.querySelector("#try-sample-en"),
+  trySampleHi: document.querySelector("#try-sample-hi"),
+  tryDemoInstant: document.querySelector("#try-demo-instant"),
+  themeToggle: document.querySelector("#theme-toggle"),
+  settingsButton: document.querySelector("#settings-button"),
+  settingsDialog: document.querySelector("#settings-dialog"),
+  closeSettings: document.querySelector("#close-settings"),
+  saveSettings: document.querySelector("#save-settings"),
+  apiBase: document.querySelector("#api-base"),
+  mockToggle: document.querySelector("#mock-mode-toggle")
 };
 
 let selectedFile = null;
 let currentAnalysis = null;
-// Keep only the active result in browser memory; the demo does not persist documents.
+let analysisCache = {};
+let cachedDocSignature = "";
 let timerInterval = null;
 let toastTimeout = null;
 let lastAnalyzeRequest = null;
-const isMockMode = new URLSearchParams(window.location.search).get("mock") === "1";
+let isMockMode = new URLSearchParams(window.location.search).get("mock") === "1";
+
+function docSignature(text, file) {
+  const filePart = file ? `${file.name}:${file.size}:${file.lastModified}` : "";
+  return `${text.trim()}::${filePart}`;
+}
+
+function updateSuggestedChips(lang) {
+  const chips = document.querySelectorAll(".suggested-questions .chip-btn");
+  const list = SUGGESTED_QUESTIONS[lang] || SUGGESTED_QUESTIONS.en;
+  chips.forEach((chip, index) => {
+    if (list[index]) chip.textContent = list[index];
+  });
+}
 
 function defaultApiBase() {
   return window.location.protocol === "file:" ? "http://localhost:8000" : window.location.origin;
@@ -177,14 +323,38 @@ function selectedLanguage() {
   return document.querySelector('input[name="language"]:checked').value;
 }
 
+function setLanguage(lang) {
+  const radio = document.querySelector(`input[name="language"][value="${lang}"]`);
+  if (radio) radio.checked = true;
+}
+
+function switchTab(mode) {
+  const isText = mode === "text";
+  elements.tabText.classList.toggle("is-active", isText);
+  elements.tabText.setAttribute("aria-selected", String(isText));
+  elements.tabFile.classList.toggle("is-active", !isText);
+  elements.tabFile.setAttribute("aria-selected", String(!isText));
+  elements.panelText.hidden = !isText;
+  elements.panelFile.hidden = isText;
+}
+
+function syncInputIndicators() {
+  const hasText = Boolean(elements.text.value.trim());
+  const hasFile = Boolean(selectedFile);
+  elements.textDot.hidden = !hasText;
+  elements.fileDot.hidden = !hasFile;
+  elements.clearInput.hidden = !hasText && !hasFile;
+}
+
 function updateCharCount() {
   const length = elements.text.value.length;
   elements.charCount.textContent = `${length.toLocaleString()} / 20,000`;
   elements.charCount.classList.toggle("char-limit", length >= MAX_TEXT_LENGTH);
+  syncInputIndicators();
 }
 
 function readableSize(bytes) {
-  return bytes < 1024 * 1024 ? `${(bytes / 1024).toFixed(0)} KB` : `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+  return bytes < 1024 * 1024 ? `${Math.max(1, Math.round(bytes / 1024))} KB` : `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
 function clearFile() {
@@ -194,6 +364,17 @@ function clearFile() {
   const previewUrl = elements.previewImage.src;
   if (previewUrl.startsWith("blob:")) URL.revokeObjectURL(previewUrl);
   elements.previewImage.removeAttribute("src");
+  syncInputIndicators();
+}
+
+function showInlineError(message) {
+  elements.formError.textContent = message;
+  elements.formError.hidden = false;
+}
+
+function clearInlineError() {
+  elements.formError.textContent = "";
+  elements.formError.hidden = true;
 }
 
 function acceptFile(file) {
@@ -215,16 +396,8 @@ function acceptFile(file) {
   elements.fileSize.textContent = readableSize(file.size);
   elements.previewImage.src = URL.createObjectURL(file);
   elements.preview.hidden = false;
-}
-
-function showInlineError(message) {
-  elements.formError.textContent = message;
-  elements.formError.hidden = false;
-}
-
-function clearInlineError() {
-  elements.formError.textContent = "";
-  elements.formError.hidden = true;
+  switchTab("file");
+  syncInputIndicators();
 }
 
 function setView(view) {
@@ -258,7 +431,7 @@ function formatApiError(status, body) {
 
 async function requestAnalysis(text, file, language) {
   if (isMockMode) {
-    await new Promise((resolve) => window.setTimeout(resolve, 750));
+    await new Promise((resolve) => window.setTimeout(resolve, 450));
     return language === "hi" ? MOCK_ANALYSIS_HI : MOCK_ANALYSIS_EN;
   }
   const formData = new FormData();
@@ -268,7 +441,7 @@ async function requestAnalysis(text, file, language) {
 
   const response = await fetch(`${getApiBase()}${API_PATH}/analyze`, { method: "POST", body: formData });
   let body = {};
-  try { body = await response.json(); } catch { /* The status still determines the user-facing error. */ }
+  try { body = await response.json(); } catch { /* Status still determines error. */ }
   if (!response.ok) {
     const [title, message] = formatApiError(response.status, body);
     const error = new Error(message);
@@ -295,67 +468,126 @@ function textNode(tag, className, value) {
   return node;
 }
 
-function renderAnalysis(data) {
-  validateAnalysis(data);
-  currentAnalysis = data;
-  document.querySelector("#document-type").textContent = data.document_type;
-  document.querySelector("#plain-summary").textContent = data.plain_summary;
-  const modelBadge = document.querySelector("#model-badge");
-  modelBadge.setAttribute("aria-label", `Powered by Gemma 4 (open weights), model ${data.model}`);
-  modelBadge.querySelector("small").textContent = `(open weights) · ${data.model}`;
-  document.querySelector("#clause-count").textContent = String(data.key_clauses.length);
-  document.querySelector("#risk-count").textContent = String(data.risk_flags.length);
-
-  const clauseList = document.querySelector("#clauses-list");
-  clauseList.replaceChildren();
-  data.key_clauses.forEach((clause, index) => {
-    const details = document.createElement("details");
-    details.className = "clause-card";
-    if (index === 0) details.open = true;
-    const summary = textNode("summary", "", clause.title);
-    const content = document.createElement("div");
-    content.className = "clause-content";
-    content.append(textNode("blockquote", "quote", `“${clause.quote}”`), textNode("p", "clause-explanation", clause.explanation));
-    details.append(summary, content);
-    clauseList.append(details);
-  });
-
-  const riskList = document.querySelector("#risks-list");
-  riskList.replaceChildren();
+function renderOverviewMetrics(data) {
+  const container = document.querySelector("#overview-metrics");
+  container.replaceChildren();
+  const counts = { high: 0, medium: 0, low: 0 };
   data.risk_flags.forEach((risk) => {
-    const card = document.createElement("article");
-    card.className = "risk-card";
-    card.dataset.level = risk.risk_level;
-    const heading = document.createElement("div");
-    heading.className = "risk-heading";
-    heading.append(textNode("strong", "", risk.clause_title));
-    const level = textNode("span", `risk-level ${risk.risk_level}`, risk.risk_level);
-    heading.append(level);
-    const quote = textNode("button", "risk-quote", `“${risk.quote}”`);
-    quote.type = "button";
-    quote.title = "Highlight this passage in the pasted document";
-    quote.addEventListener("click", () => highlightQuote(risk.quote));
-    card.append(heading, quote, textNode("p", "risk-reason", risk.reason));
-    riskList.append(card);
+    if (Object.hasOwn(counts, risk.risk_level)) counts[risk.risk_level] += 1;
   });
 
-  const questions = document.querySelector("#questions-list");
-  questions.replaceChildren(...data.questions_to_ask.map((question) => textNode("li", "", question)));
-  document.querySelector("#disclaimer").textContent = data.disclaimer || DISCLAIMER;
-  elements.chat.replaceChildren();
-  setView("results");
+  if (counts.high) container.append(textNode("span", "metric-pill high", `${counts.high} High Risk`));
+  if (counts.medium) container.append(textNode("span", "metric-pill medium", `${counts.medium} Medium Risk`));
+  if (counts.low) container.append(textNode("span", "metric-pill low", `${counts.low} Low Risk`));
+  if (!data.risk_flags.length) container.append(textNode("span", "metric-pill low", "0 Risks Flagged"));
+  container.append(textNode("span", "metric-pill", `${data.key_clauses.length} Key Clauses`));
+  container.append(textNode("span", "metric-pill", `${data.questions_to_ask.length} Suggested Questions`));
+}
+
+function applySectionFilter(filter) {
+  document.querySelectorAll(".nav-pill").forEach((pill) => {
+    pill.classList.toggle("is-active", pill.dataset.filter === filter);
+  });
+  document.querySelectorAll("[data-section]").forEach((section) => {
+    section.hidden = filter !== "all" && section.dataset.section !== filter;
+  });
 }
 
 function highlightQuote(quote) {
   const source = elements.text.value;
   const index = source.indexOf(quote);
   if (index < 0) {
-    setToast("This quote isn't in the pasted text. It may come from the uploaded image.");
+    setToast("This quote isn't in the pasted text (it may be from an image).");
     return;
   }
+  switchTab("text");
   elements.text.focus();
   elements.text.setSelectionRange(index, index + quote.length);
   elements.text.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+function renderAnalysis(data) {
+  validateAnalysis(data);
+  currentAnalysis = data;
+  document.querySelector("#document-type").textContent = data.document_type;
+  document.querySelector("#plain-summary").textContent = data.plain_summary;
+  const modelBadge = document.querySelector("#model-badge");
+  modelBadge.setAttribute("aria-label", `Model ${data.model}`);
+  modelBadge.firstChild.textContent = "Gemma 4 ";
+  modelBadge.querySelector("small").textContent = `· ${data.model}`;
+  elements.demoBadge.hidden = !isMockMode;
+
+  document.querySelector("#clause-count").textContent = String(data.key_clauses.length);
+  document.querySelector("#risk-count").textContent = String(data.risk_flags.length);
+  renderOverviewMetrics(data);
+
+  const riskList = document.querySelector("#risks-list");
+  riskList.replaceChildren();
+  if (!data.risk_flags.length) {
+    riskList.append(textNode("p", "empty-note", "No potential risk flags were identified in this document."));
+  } else {
+    data.risk_flags.forEach((risk) => {
+      const card = document.createElement("article");
+      card.className = "risk-card";
+      card.dataset.level = risk.risk_level;
+
+      const heading = document.createElement("div");
+      heading.className = "risk-heading";
+      heading.append(textNode("strong", "", risk.clause_title));
+      heading.append(textNode("span", `risk-level ${risk.risk_level}`, RISK_LABEL[risk.risk_level] || risk.risk_level));
+
+      const quoteBtn = document.createElement("button");
+      quoteBtn.type = "button";
+      quoteBtn.className = "risk-quote";
+      quoteBtn.append(textNode("span", "", `“${risk.quote}”`), textNode("span", "quote-locate", "Locate ↗"));
+      quoteBtn.addEventListener("click", () => highlightQuote(risk.quote));
+
+      card.append(heading, quoteBtn, textNode("p", "risk-reason", risk.reason));
+      riskList.append(card);
+    });
+  }
+
+  const clauseList = document.querySelector("#clauses-list");
+  clauseList.replaceChildren();
+  if (!data.key_clauses.length) {
+    clauseList.append(textNode("p", "empty-note", "No structured key clauses were extracted."));
+  } else {
+    data.key_clauses.forEach((clause, index) => {
+      const details = document.createElement("details");
+      details.className = "clause-card";
+      if (index === 0) details.open = true;
+      const summary = textNode("summary", "", clause.title);
+      const content = document.createElement("div");
+      content.className = "clause-content";
+      content.append(
+        textNode("blockquote", "quote-block", `“${clause.quote}”`),
+        textNode("p", "clause-explanation", clause.explanation)
+      );
+      details.append(summary, content);
+      clauseList.append(details);
+    });
+  }
+
+  const questions = document.querySelector("#questions-list");
+  questions.replaceChildren();
+  data.questions_to_ask.forEach((question) => {
+    const li = document.createElement("li");
+    li.className = "question-row";
+    li.append(textNode("span", "", question));
+    const askBtn = textNode("button", "question-ask-btn", "Ask AI →");
+    askBtn.type = "button";
+    askBtn.addEventListener("click", () => {
+      applySectionFilter("all");
+      askQuestion(question);
+    });
+    li.append(askBtn);
+    questions.append(li);
+  });
+
+  document.querySelector("#disclaimer").textContent = data.disclaimer || DISCLAIMER;
+  elements.chat.replaceChildren();
+  applySectionFilter("all");
+  setView("results");
 }
 
 function showError(error) {
@@ -363,7 +595,7 @@ function showError(error) {
   elements.errorTitle.textContent = error.title || "We couldn't analyze this document.";
   if (error instanceof TypeError && !error.status) {
     elements.errorTitle.textContent = "Couldn't reach the API";
-    elements.errorMessage.textContent = "Check that the backend is running and that the API base URL below is correct.";
+    elements.errorMessage.textContent = "Check that the backend is running and that the API base URL in Settings is correct.";
   } else {
     elements.errorMessage.textContent = error.message || "Please try again.";
   }
@@ -374,8 +606,8 @@ async function analyze() {
   const text = elements.text.value;
   const language = selectedLanguage();
   if (!text.trim() && !selectedFile) {
-    showInlineError("Paste document text or add an image before analyzing.");
-    elements.text.focus();
+    showInlineError("Paste document text or upload an image before analyzing.");
+    if (!elements.panelText.hidden) elements.text.focus();
     return;
   }
   if (text.length > MAX_TEXT_LENGTH) {
@@ -383,12 +615,19 @@ async function analyze() {
     return;
   }
   clearInlineError();
+  const signature = docSignature(text, selectedFile);
+  if (signature !== cachedDocSignature) {
+    analysisCache = {};
+    cachedDocSignature = signature;
+  }
   lastAnalyzeRequest = { text, file: selectedFile, language };
   elements.analyze.disabled = true;
   setView("loading");
   startTimer();
   try {
     const data = await requestAnalysis(text, selectedFile, language);
+    analysisCache[language] = data;
+    updateSuggestedChips(language);
     renderAnalysis(data);
   } catch (error) {
     showError(error);
@@ -407,7 +646,7 @@ function appendChatMessage(role, content) {
 
 async function requestAnswer(question, language) {
   if (isMockMode) {
-    await new Promise((resolve) => window.setTimeout(resolve, 450));
+    await new Promise((resolve) => window.setTimeout(resolve, 350));
     const canned = MOCK_ANSWERS[question.trim().toLowerCase()];
     if (canned) {
       const localized = language === "hi" ? MOCK_ANSWERS_HI[question.trim().toLowerCase()] : canned;
@@ -428,7 +667,7 @@ async function requestAnswer(question, language) {
     body: JSON.stringify({ analysis_id: currentAnalysis.analysis_id, question, language })
   });
   let body = {};
-  try { body = await response.json(); } catch { /* Report the HTTP status when the server omits JSON. */ }
+  try { body = await response.json(); } catch { /* Report HTTP status if non-JSON. */ }
   if (!response.ok) {
     const [title, message] = formatApiError(response.status, body);
     const error = new Error(message);
@@ -447,18 +686,22 @@ async function askQuestion(question) {
   elements.askInput.value = "";
   elements.askInput.disabled = true;
   elements.askForm.querySelector("button").disabled = true;
-  const pending = appendChatMessage("assistant", "Looking through your document...");
+  const pending = appendChatMessage("assistant", "Checking the document…");
   try {
     const answer = await requestAnswer(cleanQuestion, language);
     pending.replaceChildren(document.createTextNode(answer.answer));
-    answer.evidence_quotes.forEach((quote) => pending.append(textNode("blockquote", "quote", `“${quote}”`)));
-    const confidence = textNode("span", `confidence-chip ${answer.confidence}`, `${answer.confidence} confidence`);
+    answer.evidence_quotes.forEach((quote) => pending.append(textNode("blockquote", "quote-block", `“${quote}”`)));
+    const confidence = textNode(
+      "span",
+      `confidence-chip ${answer.confidence}`,
+      CONFIDENCE_LABEL[answer.confidence] || `${answer.confidence} confidence`
+    );
     confidence.dataset.level = answer.confidence;
     pending.append(confidence);
     pending.append(textNode("small", "chat-disclaimer", answer.disclaimer || DISCLAIMER));
   } catch (error) {
     pending.textContent = error instanceof TypeError && !error.status
-      ? "Couldn't reach the API. Check the API base URL and try again."
+      ? "Couldn't reach the API. Check the API base URL in Settings and try again."
       : error.message || "Couldn't answer that question. Please try again.";
     pending.classList.add("chat-error");
   } finally {
@@ -468,56 +711,213 @@ async function askQuestion(question) {
   }
 }
 
+function loadSample(lang, autoAnalyze = false) {
+  setLanguage(lang);
+  elements.text.value = lang === "hi" ? SAMPLE_HI : SAMPLE_EN;
+  switchTab("text");
+  updateCharCount();
+  clearInlineError();
+  elements.text.setSelectionRange(0, 0);
+  elements.text.scrollTop = 0;
+  if (autoAnalyze) {
+    analyze();
+  } else {
+    elements.text.focus();
+    setToast("Sample rental agreement loaded.");
+  }
+}
+
+function activateInstantDemo() {
+  isMockMode = true;
+  elements.mockToggle.checked = true;
+  if (!elements.text.value.trim() && !selectedFile) {
+    const lang = selectedLanguage();
+    elements.text.value = lang === "hi" ? SAMPLE_HI : SAMPLE_EN;
+    updateCharCount();
+  }
+  switchTab("text");
+  analyze();
+}
+
+function applyTheme(theme) {
+  if (theme === "light" || theme === "dark") {
+    document.documentElement.dataset.theme = theme;
+    window.localStorage.setItem("jurify-theme", theme);
+  } else {
+    delete document.documentElement.dataset.theme;
+  }
+}
+
+function currentEffectiveTheme() {
+  const explicit = document.documentElement.dataset.theme;
+  if (explicit === "light" || explicit === "dark") return explicit;
+  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+}
+
+// Event bindings
+elements.tabText.addEventListener("click", () => switchTab("text"));
+elements.tabFile.addEventListener("click", () => switchTab("file"));
+[elements.tabText, elements.tabFile].forEach((tab) => {
+  tab.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+      event.preventDefault();
+      const next = tab === elements.tabText ? elements.tabFile : elements.tabText;
+      next.click();
+      next.focus();
+    }
+  });
+});
+
 elements.text.addEventListener("input", updateCharCount);
+elements.text.addEventListener("keydown", (event) => {
+  if ((event.metaKey || event.ctrlKey) && event.key === "Enter") {
+    event.preventDefault();
+    analyze();
+  }
+});
+
 elements.file.addEventListener("change", () => acceptFile(elements.file.files[0]));
 elements.removeFile.addEventListener("click", clearFile);
 elements.analyze.addEventListener("click", analyze);
+elements.sample.addEventListener("click", () => loadSample(selectedLanguage(), false));
+elements.clearInput.addEventListener("click", () => {
+  elements.text.value = "";
+  clearFile();
+  clearInlineError();
+  updateCharCount();
+});
+
+elements.trySampleEn.addEventListener("click", () => loadSample("en", true));
+elements.trySampleHi.addEventListener("click", () => loadSample("hi", true));
+elements.tryDemoInstant.addEventListener("click", activateInstantDemo);
+elements.demoFallback.addEventListener("click", activateInstantDemo);
+
 elements.retry.addEventListener("click", () => {
   if (lastAnalyzeRequest) {
     elements.text.value = lastAnalyzeRequest.text;
     if (selectedFile !== lastAnalyzeRequest.file) selectedFile = lastAnalyzeRequest.file;
+    updateCharCount();
     analyze();
   }
 });
-elements.sample.addEventListener("click", () => {
-  elements.text.value = selectedLanguage() === "hi" ? SAMPLE_HI : SAMPLE_EN;
-  updateCharCount();
-  clearInlineError();
-  elements.text.focus();
-  elements.text.setSelectionRange(0, 0);
-  elements.text.scrollTop = 0;
-  setToast("Sample rental agreement added.");
+
+elements.copySummary.addEventListener("click", async () => {
+  if (!currentAnalysis) return;
+  try {
+    await navigator.clipboard.writeText(currentAnalysis.plain_summary);
+    setToast("Summary copied to clipboard.");
+  } catch {
+    setToast("Could not copy automatically — select the text manually.");
+  }
 });
+
+elements.newAnalysis.addEventListener("click", () => {
+  currentAnalysis = null;
+  setView("empty");
+});
+
+document.querySelectorAll(".nav-pill").forEach((pill) => {
+  pill.addEventListener("click", () => applySectionFilter(pill.dataset.filter));
+});
+
 elements.dropZone.addEventListener("keydown", (event) => {
   if (event.key === "Enter" || event.key === " ") {
     event.preventDefault();
     elements.file.click();
   }
 });
-["dragenter", "dragover"].forEach((eventName) => elements.dropZone.addEventListener(eventName, (event) => {
-  event.preventDefault();
-  elements.dropZone.classList.add("is-dragging");
-}));
-["dragleave", "drop"].forEach((eventName) => elements.dropZone.addEventListener(eventName, (event) => {
-  event.preventDefault();
-  elements.dropZone.classList.remove("is-dragging");
-}));
+["dragenter", "dragover"].forEach((eventName) => {
+  elements.dropZone.addEventListener(eventName, (event) => {
+    event.preventDefault();
+    elements.dropZone.classList.add("is-dragging");
+  });
+});
+["dragleave", "drop"].forEach((eventName) => {
+  elements.dropZone.addEventListener(eventName, (event) => {
+    event.preventDefault();
+    elements.dropZone.classList.remove("is-dragging");
+  });
+});
 elements.dropZone.addEventListener("drop", (event) => acceptFile(event.dataTransfer.files[0]));
-document.querySelectorAll(".question-chip").forEach((chip) => chip.addEventListener("click", () => askQuestion(chip.textContent)));
+
+document.querySelectorAll(".chip-btn").forEach((chip) => {
+  chip.addEventListener("click", () => askQuestion(chip.textContent));
+});
+
+elements.askInput.addEventListener("keydown", (event) => {
+  if (event.key === "Enter" && event.isComposing) {
+    event.preventDefault();
+  }
+});
+
 elements.askForm.addEventListener("submit", (event) => {
   event.preventDefault();
   askQuestion(elements.askInput.value);
 });
-document.querySelectorAll('input[name="language"]').forEach((radio) => radio.addEventListener("change", () => {
-  if (!elements.text.value.trim()) return;
-  if (elements.text.value === SAMPLE_EN || elements.text.value === SAMPLE_HI) {
-    elements.text.value = selectedLanguage() === "hi" ? SAMPLE_HI : SAMPLE_EN;
-    updateCharCount();
-  }
-}));
 
+document.querySelectorAll('input[name="language"]').forEach((radio) => {
+  radio.addEventListener("change", () => {
+    const lang = selectedLanguage();
+    updateSuggestedChips(lang);
+
+    const hasActiveResults = Boolean(currentAnalysis && !elements.results.hidden);
+    if (!hasActiveResults) {
+      if (elements.text.value === SAMPLE_EN || elements.text.value === SAMPLE_HI) {
+        elements.text.value = lang === "hi" ? SAMPLE_HI : SAMPLE_EN;
+        updateCharCount();
+      }
+      return;
+    }
+
+    if (currentAnalysis.language === lang) return;
+
+    const currentSig = docSignature(elements.text.value, selectedFile);
+    if (currentSig === cachedDocSignature && analysisCache[lang]) {
+      renderAnalysis(analysisCache[lang]);
+      setToast(lang === "hi" ? "व्याख्या हिन्दी में बदली गई।" : "Switched explanation to English.");
+      return;
+    }
+
+    if (elements.text.value.trim() || selectedFile) {
+      analyze();
+    } else if (lastAnalyzeRequest && (lastAnalyzeRequest.text.trim() || lastAnalyzeRequest.file)) {
+      elements.text.value = lastAnalyzeRequest.text;
+      selectedFile = lastAnalyzeRequest.file;
+      updateCharCount();
+      analyze();
+    }
+  });
+});
+
+elements.themeToggle.addEventListener("click", () => {
+  const next = currentEffectiveTheme() === "dark" ? "light" : "dark";
+  applyTheme(next);
+  setToast(`Switched to ${next} mode.`);
+});
+
+elements.settingsButton.addEventListener("click", () => {
+  elements.mockToggle.checked = isMockMode;
+  elements.settingsDialog.showModal();
+});
+elements.closeSettings.addEventListener("click", () => elements.settingsDialog.close());
+elements.saveSettings.addEventListener("click", () => {
+  window.localStorage.setItem("jurify-api-base", elements.apiBase.value.trim());
+  isMockMode = elements.mockToggle.checked;
+  elements.demoBadge.hidden = !isMockMode;
+  elements.settingsDialog.close();
+  setToast(isMockMode ? "Offline demo mode enabled." : "Settings saved.");
+});
+elements.settingsDialog.addEventListener("click", (event) => {
+  if (event.target === elements.settingsDialog) elements.settingsDialog.close();
+});
+
+// Init
+const savedTheme = window.localStorage.getItem("jurify-theme");
+if (savedTheme === "light" || savedTheme === "dark") {
+  document.documentElement.dataset.theme = savedTheme;
+}
 const savedApiBase = window.localStorage.getItem("jurify-api-base");
 elements.apiBase.value = savedApiBase || defaultApiBase();
-elements.apiBase.addEventListener("change", () => window.localStorage.setItem("jurify-api-base", elements.apiBase.value.trim()));
+elements.mockToggle.checked = isMockMode;
 updateCharCount();
-if (isMockMode) setToast("Demo mode is on - no API connection needed.");
+if (isMockMode) setToast("Demo mode is on — using sample Gemma 4 responses.");

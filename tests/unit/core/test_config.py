@@ -131,3 +131,43 @@ def test_jwt_secrets_are_secret_str() -> None:
 
     assert "SecretStr" in repr(settings.jwt.jwt_secret_key)
     assert settings.jwt.jwt_secret_key.get_secret_value() != repr(settings.jwt.jwt_secret_key)
+
+
+def test_vector_db_scalar_env_parsed_without_json_error(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setenv("VECTOR_DB", "pgvector")
+
+    settings = Settings(_env_file=None)
+
+    assert settings.vector_db.vector_db == "pgvector"
+
+
+def test_vector_db_json_env_still_supported(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setenv("VECTOR_DB", '{"vector_db": "qdrant"}')
+
+    settings = Settings(_env_file=None)
+
+    assert settings.vector_db.vector_db == "qdrant"
+
+
+def test_vector_db_invalid_value_raises_validation_error(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setenv("VECTOR_DB", "pinecone")
+
+    with pytest.raises(ValidationError):
+        Settings(_env_file=None)
+
+
+@pytest.mark.parametrize("raw_provider", ["google_genai", "google-genai", "GEMINI"])
+def test_llm_provider_normalizes_google_genai_alias(
+    monkeypatch: pytest.MonkeyPatch, raw_provider: str
+) -> None:
+    monkeypatch.setenv("LLM_PROVIDER", raw_provider)
+
+    llm = LLMSettings(_env_file=None)
+
+    assert llm.llm_provider == "gemini"

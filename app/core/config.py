@@ -11,6 +11,7 @@ ISO codes rather than importing the future canonical enum.
 
 from __future__ import annotations
 
+import json
 from functools import lru_cache
 from typing import Annotated, Literal
 
@@ -85,6 +86,16 @@ class LLMSettings(BaseSettings):
     # Read only from .env / environment — never hardcode. Owner inserts the key.
     google_api_key: SecretStr | None = None
 
+    @field_validator("llm_provider", mode="before")
+    @classmethod
+    def _normalize_provider(cls, value: object) -> object:
+        if isinstance(value, str):
+            normalized = value.strip().lower()
+            if normalized in {"google_genai", "google-genai"}:
+                return "gemini"
+            return normalized
+        return value
+
     @property
     def gemma_fallback_model(self) -> str:
         """Preferred alias for the fallback model id (Me 1 / Me 2 contract)."""
@@ -155,9 +166,23 @@ class Settings(BaseSettings):
     redis: RedisSettings = Field(default_factory=RedisSettings)
     jwt: JWTSettings = Field(default_factory=JWTSettings)
     llm: LLMSettings = Field(default_factory=LLMSettings)
-    vector_db: VectorDBSettings = Field(default_factory=VectorDBSettings)
+    # VECTOR_DB in .env is a scalar ("chroma" | "pgvector" | "qdrant") that
+    # collides with this nested field's name; skip JSON auto-decoding here.
+    vector_db: Annotated[VectorDBSettings, NoDecode] = Field(
+        default_factory=VectorDBSettings
+    )
     observability: ObservabilitySettings = Field(default_factory=ObservabilitySettings)
     i18n: I18nSettings = Field(default_factory=I18nSettings)
+
+    @field_validator("vector_db", mode="before")
+    @classmethod
+    def _coerce_vector_db(cls, value: object) -> object:
+        if isinstance(value, str):
+            stripped = value.strip()
+            if stripped.startswith("{"):
+                return json.loads(stripped)
+            return VectorDBSettings.model_validate({"vector_db": stripped})
+        return value
 
     @field_validator("cors_origins", mode="before")
     @classmethod
